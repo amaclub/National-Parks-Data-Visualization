@@ -181,10 +181,15 @@ function rankChart() {
     })
     .on('mouseleave', hideTip)
     .on('click', (event, d) => {
-      state.a = d.code;
-      document.querySelector('#park-a').value = d.code;
-      updateSelection();
-    });
+  state.a = d.code;
+  document.querySelector('#park-a').value = d.code;
+  updateSelection();
+
+  document.querySelector('#change').scrollIntoView({
+    behavior: 'smooth',
+    block: 'start'
+  });
+});
 
   svg.selectAll('.values')
     .data(state.rank)
@@ -237,9 +242,14 @@ function treemapChart() {
     .attr('fill', '#fff')
     .attr('font-size', d => d.x1 - d.x0 < 100 ? 10 : 13)
     .attr('font-weight', 700)
-    .text(d =>
-      d.x1 - d.x0 < 60 ? '' : d.data.park.split(' ')[0]
-    );
+    .text(d => {
+  if (d.x1 - d.x0 < 60) return '';
+
+  if (d.data.park === 'Grand Canyon') return 'Grand Cyn.';
+  if (d.data.park === 'Grand Teton') return 'Grand Teton';
+
+  return d.data.park.split(' ')[0];
+});
 
   g.append('text')
     .attr('x', 9)
@@ -758,7 +768,7 @@ function dynamics() {
   );
 
   d3.select('#season-conclusion').text(
-    `The monthly records reveal that ${most.park}'s busiest single month in 2025 was ${MONTHS[most.peak.month - 1]} (${fmt(most.peak.visits)} visits). Each park has its own seasonal shape; use the heatmap and fingerprints to compare them.`
+    `The busiest month for ${most.park} in 2025 was ${MONTHS[most.peak.month - 1]}, with ${fmt(most.peak.visits)} recreation visits. Each park has its own seasonal pattern, which can be explored using the heatmap and fingerprints.`
   );
 }
 

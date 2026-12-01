@@ -29,7 +29,7 @@ The website uses D3.js charts to compare park popularity, yearly changes, and mo
 
 4. Open http://127.0.0.1:5500/ in your browser.
 
-Node.js 18 or newer is required. No npm install is needed.
+Node.js 18 or newer is required.
 
 ## Dataset
 Source: National Park Service (NPS)
