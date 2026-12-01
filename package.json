@@ -1,0 +1,12 @@
+{
+  "name": "national-parks-data-story",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CSE 478 D3.js National Parks data story, 2016–2025",
+  "type": "module",
+  "scripts": {
+    "data": "node scripts/fetch-data.mjs",
+    "start": "node scripts/serve.mjs",
+    "check": "node --check main.js && node --check scripts/fetch-data.mjs && node --check scripts/serve.mjs"
+  }
+}

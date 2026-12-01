@@ -1,0 +1,19 @@
+{
+  "source": "https://irmaservices.nps.gov/v3/rest/stats/visitation",
+  "retrieved": "2026-12-01T00:39:05.504Z",
+  "period": "2016-2025",
+  "parks": [
+    "GRSM",
+    "ZION",
+    "YELL",
+    "GRCA",
+    "YOSE",
+    "ROMO",
+    "ACAD",
+    "GRTE",
+    "OLYM",
+    "GLAC"
+  ],
+  "rows": 1200,
+  "checked_2025_totals": true
+}

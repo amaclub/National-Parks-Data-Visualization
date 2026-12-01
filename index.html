@@ -1,0 +1,463 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="description" content="An interactive D3.js data story using National Park Service recreation visitation statistics, 2016–2025."/>
+
+  <title>America, By the Visit — National Parks Data Story</title>
+
+  <link rel="stylesheet" href="styles.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+
+<body>
+  <div class="topline">
+    CSE 478 · FOUNDATIONS OF DATA VISUALIZATION
+    <span>THE NATIONAL PARKS PROJECT</span>
+  </div>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="Go to top">
+      <span class="brand-icon">◈</span> FIELDNOTES
+      <span class="brand-dot">/</span> 25
+    </a>
+
+    <nav aria-label="Main navigation">
+      <a href="#popularity">Popularity</a>
+      <a href="#change">Change</a>
+      <a href="#seasons">Seasons</a>
+      <a href="#methods">The data</a>
+    </nav>
+
+    <a class="nav-source" href="https://irma.nps.gov/Stats/" target="_blank" rel="noopener">
+      NPS source ↗
+    </a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content wrap">
+        <div class="eyebrow light">
+          AN INTERACTIVE DATA STORY
+          <span class="dash"></span> 2016—2025
+        </div>
+
+        <h1>America,<br/><em>by the visit.</em></h1>
+
+        <p class="hero-sub">
+          Which national parks draw the crowds? How has that changed?
+          And when does everyone show up?
+        </p>
+
+        <a class="hero-button" href="#popularity">
+          Explore the story <span>↘</span>
+        </a>
+
+        <p class="hero-meta">
+          10 NATIONAL PARKS <span>•</span> 10 YEARS
+          <span>•</span> MONTH-BY-MONTH DATA
+        </p>
+      </div>
+
+      <div class="mountains" aria-hidden="true">
+        <div class="ridge back"></div>
+        <div class="ridge mid"></div>
+        <div class="ridge front"></div>
+      </div>
+
+      <div class="hero-side-label" aria-hidden="true">
+        VISITOR USE STATISTICS · UNITED STATES NATIONAL PARK SERVICE
+      </div>
+    </section>
+
+    <section class="numbers wrap" aria-label="2025 overview">
+      <div class="number-block">
+        <span class="number-kicker">01 / MOST VISITED</span>
+        <strong>11.53<span>M</span></strong>
+        <span class="number-note">Great Smoky Mountains · 2025</span>
+      </div>
+
+      <div class="number-block">
+        <span class="number-kicker">02 / RUNNER-UP</span>
+        <strong>4.98<span>M</span></strong>
+        <span class="number-note">Zion · 2025</span>
+      </div>
+
+      <div class="number-block">
+        <span class="number-kicker">03 / TOP-TEN TOTAL</span>
+        <strong>48.76<span>M</span></strong>
+        <span class="number-note">Recreation visits across these parks</span>
+      </div>
+
+      <div class="numbers-note">
+        A <b>visit</b> is not a unique person. People may contribute
+        multiple visits across days and parks. All numbers on this
+        site are recreation visits.
+      </div>
+    </section>
+
+    <section class="chapter wrap" id="popularity">
+      <div class="chapter-intro">
+        <div class="chapter-index">
+          CHAPTER 01 <span>—</span> POPULARITY
+        </div>
+
+        <h2>Not all parks are <em>equally visited.</em></h2>
+
+        <p>
+          Start with the 2025 ranking. One park stands notably above
+          the rest. Hover over each bar, or click a park to carry it
+          into the next chapter.
+        </p>
+      </div>
+
+      <article class="chart-panel wide">
+        <div class="panel-head">
+          <div>
+            <span class="panel-number">FIG. 01</span>
+            <h3>The most-visited parks in 2025</h3>
+            <p>Top ten designated national parks · annual recreation visits</p>
+          </div>
+
+          <button class="export" data-save="ranking-chart">
+            Save SVG ↗
+          </button>
+        </div>
+
+        <div
+          id="ranking-chart"
+          class="chart-host"
+          role="img"
+          aria-label="Interactive horizontal bar chart of the 2025 national park recreation visits">
+        </div>
+
+        <div class="chart-annotation">
+          READ THE CHART <span>↗</span>
+          Great Smoky Mountains leads the list by a wide margin.
+          Select a park to compare its history.
+        </div>
+      </article>
+
+      <article class="chart-panel" id="treemap-panel">
+        <div class="panel-head">
+          <div>
+            <span class="panel-number">FIG. 02</span>
+            <h3>Who takes up the most space?</h3>
+            <p>Share of visits among only these ten parks, 2025</p>
+          </div>
+
+          <button class="export" data-save="treemap-chart">
+            Save SVG ↗
+          </button>
+        </div>
+
+        <div
+          id="treemap-chart"
+          class="chart-host"
+          role="img"
+          aria-label="Interactive treemap of the ten parks' share of 2025 recreation visits">
+        </div>
+      </article>
+
+      <aside class="aside-copy">
+        <span class="small-tag">THE FIRST TAKEAWAY</span>
+
+        <h3>Popularity is not evenly distributed.</h3>
+
+        <p>
+          Great Smoky Mountains recorded <b>11,527,939</b> recreation
+          visits in 2025, more than double Zion’s <b>4,984,525</b>.
+        </p>
+
+        <p class="muted">
+          Both figures are from the National Park Service’s finalized
+          2025 data.
+        </p>
+
+        <div class="aside-line"></div>
+
+        <span class="aside-index">NEXT → WHEN DID THAT CHANGE?</span>
+      </aside>
+    </section>
+
+    <section class="chapter alt" id="change">
+      <div class="wrap">
+        <div class="chapter-intro">
+          <div class="chapter-index">
+            CHAPTER 02 <span>—</span> CHANGE
+          </div>
+
+          <h2>Ten years, <em>one big question.</em></h2>
+
+          <p>
+            Rankings tell us who leads today. Trends tell us how each
+            park got there. Compare two parks between 2016 and 2025,
+            including the sharp disruption around 2020.
+          </p>
+        </div>
+
+        <article class="chart-panel wide">
+          <div class="panel-head">
+            <div>
+              <span class="panel-number">FIG. 03</span>
+              <h3>A decade of recreation visits</h3>
+              <p>Annual NPS recreation visits, 2016–2025</p>
+            </div>
+
+            <button class="export" data-save="trends-chart">
+              Save SVG ↗
+            </button>
+          </div>
+
+          <div class="controls">
+            <label>
+              Park A
+              <select id="park-a" aria-label="Select first park"></select>
+            </label>
+
+            <label>
+              Park B
+              <select id="park-b" aria-label="Select second park"></select>
+            </label>
+
+            <div class="legend-inline">
+              <span class="swatch"></span> Park A
+              <span class="swatch warm"></span> Park B
+            </div>
+          </div>
+
+          <div
+            id="trends-chart"
+            class="chart-host"
+            role="img"
+            aria-label="Line chart comparing annual recreation visits for two parks from 2016 through 2025">
+          </div>
+
+          <p id="trend-insight" class="chart-insight"></p>
+        </article>
+
+        <article class="chart-panel wide">
+          <div class="panel-head">
+            <div>
+              <span class="panel-number">FIG. 04</span>
+              <h3>Bigger parks, faster growth?</h3>
+              <p>2025 total visits versus change since 2016 · each dot is one park</p>
+            </div>
+
+            <button class="export" data-save="scatter-chart">
+              Save SVG ↗
+            </button>
+          </div>
+
+          <div
+            id="scatter-chart"
+            class="chart-host"
+            role="img"
+            aria-label="Scatterplot of park annual visitation versus percent change from 2016 to 2025">
+          </div>
+
+          <p class="chart-foot">
+            Percent change = (2025 visits − 2016 visits) ÷ 2016 visits × 100.
+            Growth is not adjusted for park closures or reporting changes.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="chapter wrap" id="seasons">
+      <div class="chapter-intro">
+        <div class="chapter-index">
+          CHAPTER 03 <span>—</span> SEASONALITY
+        </div>
+
+        <h2>Summer is not <em>every park's season.</em></h2>
+
+        <p>
+          Annual totals conceal the rhythm of each park. Explore how
+          visitation rises and falls from January to December—and how
+          the seasonal shape changes from one park to another.
+        </p>
+      </div>
+
+      <article class="chart-panel wide">
+        <div class="panel-head">
+          <div>
+            <span class="panel-number">FIG. 05</span>
+            <h3>The rhythm of a year</h3>
+            <p>Month-by-month visitation · each row normalized to its own park's yearly peak</p>
+          </div>
+
+          <button class="export" data-save="heatmap-chart">
+            Save SVG ↗
+          </button>
+        </div>
+
+        <div class="controls">
+          <label>
+            Year
+            <select id="heat-year" aria-label="Choose heatmap year"></select>
+          </label>
+
+          <span class="control-description">
+            Color represents <b>relative monthly intensity</b>,
+            not comparable raw totals between parks.
+          </span>
+        </div>
+
+        <div
+          id="heatmap-chart"
+          class="chart-host"
+          role="img"
+          aria-label="Heatmap of monthly national park visits, normalized within each park">
+        </div>
+
+        <div class="heat-legend">
+          <span>Quieter within park</span>
+          <span class="gradient-scale"></span>
+          <span>Busiest within park</span>
+        </div>
+      </article>
+
+      <article class="chart-panel wide fingerprints-panel">
+        <div class="panel-head">
+          <div>
+            <span class="panel-number novel">CUSTOM VIEW / FIG. 06</span>
+            <h3>Park Season Fingerprints</h3>
+            <p>A custom compound glyph: twelve months, two years, and one park at a time</p>
+          </div>
+
+          <button class="export" data-save="fingerprints-chart">
+            Save SVG ↗
+          </button>
+        </div>
+
+        <div class="fingerprint-info">
+          <div>
+            <b>HOW TO READ IT</b>
+
+            <p>
+              Each radial direction is a month. The filled green shape
+              shows that month’s <b>share of the park’s 2025 annual visits</b>.
+              Orange dots mark its 2016 share. Color intensity indicates
+              the percentage-point difference between years, and the
+              center gives 2025 visits.
+            </p>
+          </div>
+
+          <div class="fingerprint-legend">
+            <span><i class="line-dot green"></i> 2025 share</span>
+            <span><i class="line-dot orange"></i> 2016 share</span>
+          </div>
+        </div>
+
+        <div
+          id="fingerprints-chart"
+          class="chart-host"
+          role="img"
+          aria-label="Experimental radial seasonal fingerprint comparing each park's 2016 and 2025 monthly visit distributions">
+        </div>
+
+        <p class="chart-foot">
+          Innovation rationale: 12 month-linked spokes combine distributions
+          across two periods with a connected change profile, month-wise
+          difference encoding, and annual total in the same custom D3 glyph.
+          This is a proposed custom design; novelty should be reviewed
+          with the TA.
+        </p>
+      </article>
+
+      <div class="story-ending">
+        <span class="small-tag">WHAT WE LEARNED</span>
+
+        <h2>The same ten parks.<br/><em>Very different patterns.</em></h2>
+
+        <p id="season-conclusion">
+          Load the verified month-by-month NPS data to reveal actual
+          seasonal findings.
+        </p>
+
+        <a href="#methods">Explore the source and method ↗</a>
+      </div>
+    </section>
+
+    <section class="method-section" id="methods">
+      <div class="wrap methods-grid">
+        <div>
+          <span class="chapter-index">METHOD & SOURCE</span>
+          <h2>Real data.<br/><em>Clear methods.</em></h2>
+        </div>
+
+        <div class="method-copy">
+          <p>
+            <b>Source.</b> National Park Service (NPS), Visitor Use
+            Statistics Data Package, 2025, and IRMA Visitor Use Statistics
+            service. All counts are recreation visits, not unique people.
+          </p>
+
+          <p>
+            <b>Selection.</b> The ten parks ranked highest in annual
+            recreation visits in 2025. Other NPS site types—parkways,
+            monuments, recreation areas—are excluded.
+          </p>
+
+          <p>
+            <b>Data abstraction.</b> Original items: one park-month record
+            (park code, year, month, recreation visits). Derived items:
+            one park-year record (sum of twelve months); annual growth
+            percentage (2016 vs. 2025); monthly share of annual visits.
+          </p>
+
+          <p>
+            <b>Limitations.</b> NPS data use counting procedures and
+            estimates that may change over time. Temporary closures and
+            changes in data collection affect comparisons. Missing
+            monthly observations are not replaced with zeros.
+          </p>
+
+          <div class="source-links">
+            <a
+              href="https://catalog.data.gov/dataset/nps-visitor-use-statistics-data-package-2025"
+              target="_blank"
+              rel="noopener">
+              Official data package ↗
+            </a>
+
+            <a
+              href="https://irma.nps.gov/Stats/"
+              target="_blank"
+              rel="noopener">
+              NPS statistics portal ↗
+            </a>
+          </div>
+
+          <div id="data-status" aria-live="polite" class="data-status">
+            Checking data availability…
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div>
+        <strong>FIELDNOTES / 25</strong>
+        <p>
+          A CSE 478 data storytelling project ·
+          Aryan, Mishal, Hederik & George
+        </p>
+      </div>
+
+      <div>
+        <span>DATA: NATIONAL PARK SERVICE · 2016–2025</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="tooltip" id="tooltip" role="status" aria-live="polite"></div>
+</body>
+</html>
